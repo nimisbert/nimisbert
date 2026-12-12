@@ -30,24 +30,38 @@ set grid lc rgb var_grid_color lw 1
 set key noautotitle
 set grid
 
-n = 60
+n = 360
 period = 2*pi
 
 do for [i=0:n-1] {
     phase = period*i/n
-
+	
+	set multiplot layout 1,2
+	
 	set xrange [0:2*pi]
 	set yrange [-0.5:2.5]
 	set title textcolor rgb var_text_color
 	set title "Fourier Series approximation"
-    plot "./build/fourier.dat" i 0 u ($1-phase-period):2 w l lc rgb "#416CC3" notitle, \
-        "" i 0 u ($1-phase):2 w l lc rgb "#416CC3" notitle, \
-        "" i 0 u ($1-phase+period):2 w l lc rgb "#416CC3" notitle, \
-        "" i 0 u ($1-phase+2*period):2 w l lc rgb "#416CC3" notitle, \
-        "" i 0 u ($1-phase-period):3 w l lc rgb "#81C276" notitle, \
-        "" i 0 u ($1-phase):3 w l lc rgb "#81C276" notitle, \
-        "" i 0 u ($1-phase+period):3 w l lc rgb "#81C276" notitle, \
-        "" i 0 u ($1-phase+2*period):3 w l lc rgb "#81C276" notitle
+    plot "./build/fourier.dat" i 0 u ($1-phase-period):2 w l lw 2 lc rgb "#416CC3" notitle, \
+        "" i 0 u ($1-phase):2 w l lw 2 lc rgb "#416CC3" notitle, \
+        "" i 0 u ($1-phase+period):2 w l lw 2 lc rgb "#416CC3" notitle, \
+        "" i 0 u ($1-phase+2*period):2 w l lw 2 lc rgb "#416CC3" notitle, \
+        "" i 0 u ($1-phase-period):3 w l lw 2 lc rgb "#81C276" notitle, \
+        "" i 0 u ($1-phase):3 w l lw 2 lc rgb "#81C276" notitle, \
+        "" i 0 u ($1-phase+period):3 w l lw 2 lc rgb "#81C276" notitle, \
+        "" i 0 u ($1-phase+2*period):3 w l lw 2 lc rgb "#81C276" notitle
+    unset xrange
+    unset yrange
+    
+    set view 60, i*360/n  
+    set xyplane 0
+    set title "Lorenz Attractor circuit"
+	splot "./build/lorenz.dat" u 2:4:($6 * 0 -2) with lines linecolor rgb "#416CC3", \
+          "" u 2:4:6 with lines linecolor rgb "#81C276"
+	unset view
+	unset xyplane
+	
+	unset multiplot
 }
 
 set output
