@@ -11,8 +11,8 @@ fourier.dat: ./src/fourier_series/fourier.c
 
 
 asset.gif: ./build/fourier.dat
-	$(GP) -e "fourier_dataset='./build/fourier.dat'" ./src/plot_dark.gp
-	$(GP) -e "fourier_dataset='./build/fourier.dat'" ./src/plot_light.gp
+	$(GP) -e "fourier_dataset='./build/fourier.dat'" -e "theme='dark'" ./src/plot.gp
+	$(GP) -e "fourier_dataset='./build/fourier.dat'" -e "theme='light'" ./src/plot.gp
 
 asset: asset.gif
 

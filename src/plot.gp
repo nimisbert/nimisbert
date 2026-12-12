@@ -4,12 +4,28 @@
 # @date   2026/12/12
 # @note   license MIT
 
-set terminal gif animate enhanced size 1200,600 background "#22282F"
-set output "./asset/favorites-dark.gif"
+if (theme eq 'light') {
+	var_background_color = "#FFFFFF"
+	var_output_name = "./asset/favorites-light.gif"
+	var_border_color = "#000000"
+	var_tics_color = "#000000"
+	var_grid_color = "#45475A"
+	var_text_color = "#000000"
+} else {
+	var_background_color = "#22282F"
+	var_output_name = "./asset/favorites-dark.gif"
+	var_border_color = "#CCCCCC"
+	var_tics_color = "#CCCCCC"
+	var_grid_color = "#45475A"
+	var_text_color = "#EEEEEE"
+}
 
-set border lc rgb "#CCCCCC"
-set tics textcolor rgb "#CCCCCC"
-set grid lc rgb "#45475A" lw 1
+set terminal gif animate enhanced size 1200,600 background var_background_color
+set output var_output_name
+
+set border lc rgb var_border_color
+set tics textcolor rgb var_tics_color
+set grid lc rgb var_grid_color lw 1
 
 set key noautotitle
 set grid
@@ -22,8 +38,8 @@ do for [i=0:n-1] {
 
 	set xrange [0:2*pi]
 	set yrange [-0.5:2.5]
-	set title textcolor rgb "#EEEEEE"
-	set title "Fourier Series"
+	set title textcolor rgb var_text_color
+	set title "Fourier Series approximation"
     plot "./build/fourier.dat" i 0 u ($1-phase-period):2 w l lc rgb "#416CC3" notitle, \
         "" i 0 u ($1-phase):2 w l lc rgb "#416CC3" notitle, \
         "" i 0 u ($1-phase+period):2 w l lc rgb "#416CC3" notitle, \
