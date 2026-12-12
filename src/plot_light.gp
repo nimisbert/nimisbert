@@ -21,9 +21,10 @@ do for [i=0:n-1] {
     plot "./build/fourier.dat" i 0 u ($1-phase-period):2 w l lc rgb "#416CC3" notitle, \
         "" i 0 u ($1-phase):2 w l lc rgb "#416CC3" notitle, \
         "" i 0 u ($1-phase+period):2 w l lc rgb "#416CC3" notitle, \
+        "" i 0 u ($1-phase+2*period):2 w l lc rgb "#416CC3" notitle, \
         "" i 0 u ($1-phase-period):3 w l lc rgb "#81C276" notitle, \
         "" i 0 u ($1-phase):3 w l lc rgb "#81C276" notitle, \
-        "" i 0 u ($1-phase+period):3 w l lc rgb "#81C276" notitle
+        "" i 0 u ($1-phase+period):3 w l lc rgb "#81C276" notitle, \
+        "" i 0 u ($1-phase+2*period):3 w l lc rgb "#81C276" notitle
 }
-
 set output
