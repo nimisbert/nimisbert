@@ -5,14 +5,8 @@ My favorite topics are:
 - Signal Processing
 
 Here are some visual excerpts from my projects.
-<picture>
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="asset/favorites-dark.gif">
-  <source
-    media="(prefers-color-scheme: light)"
-    srcset="asset/favorites-light.gif">
-  <img
-    alt="Project visualization"
-    src="asset/favorites-light.gif">
-</picture>
+
+<p align="center">
+  <img src="asset/favorites-dark.gif#gh-dark-mode-only"">
+  <img src="asset/favorites-light.gif#gh-light-mode-only"">
+</p>
